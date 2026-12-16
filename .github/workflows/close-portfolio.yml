@@ -1,0 +1,78 @@
+name: Close portfolio after viewing window
+
+on:
+  schedule:
+    # 北京时间 2027-03-01 00:15，作品集结束查看后执行。
+    - cron: "15 16 28 2 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Replace public site with closed notice
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y%m%d)" != "20270228" ]; then
+            echo "Outside the configured closing date; nothing to do."
+            exit 0
+          fi
+
+          close_dir=$(mktemp -d)
+          cd "$close_dir"
+
+          cat > index.html <<'EOF'
+          <!doctype html>
+          <html lang="zh-CN">
+            <head>
+              <meta charset="UTF-8" />
+              <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+              <meta name="robots" content="noindex, nofollow" />
+              <title>作品集 | 终端</title>
+              <style>
+                * { box-sizing: border-box; }
+                body {
+                  display: grid;
+                  min-height: 100vh;
+                  margin: 0;
+                  place-items: center;
+                  padding: 24px;
+                  background: radial-gradient(circle at 10% 10%, #f6e3ae, transparent 30rem), #f4f1e8;
+                  color: #172536;
+                  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+                  text-align: center;
+                }
+                main { max-width: 560px; }
+                p:first-child {
+                  margin: 0 0 10px;
+                  color: #2f5f86;
+                  font-size: 0.75rem;
+                  font-weight: 800;
+                  letter-spacing: 0.18em;
+                }
+                h1 { margin: 0 0 14px; font-size: clamp(2rem, 7vw, 3.2rem); }
+                .message { margin: 0; color: #667485; font-size: 1rem; line-height: 1.8; }
+              </style>
+            </head>
+            <body>
+              <main>
+                <p>PORTFOLIO</p>
+                <h1>作品集</h1>
+                <p class="message">请联络本人进行作品集开放查看</p>
+              </main>
+            </body>
+          </html>
+          EOF
+
+          touch .nojekyll
+          git init -b main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll
+          git commit -m "chore: close portfolio after viewing window"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin main
