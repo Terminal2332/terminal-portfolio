@@ -296,6 +296,30 @@ body.is-embedded .shell {
 	font-weight: 700;
 }
 
+.export-proof {
+	max-width: 880px;
+	margin: 20px 0 0;
+	padding: 10px;
+	border: 1px solid rgb(255 255 255 / 15%);
+	border-radius: 16px;
+	background: rgb(8 18 28 / 32%);
+}
+
+.export-proof img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 10px;
+}
+
+.export-proof figcaption {
+	margin-top: 9px;
+	color: rgb(255 255 255 / 62%);
+	font-size: 0.78rem;
+	line-height: 1.5;
+	text-align: center;
+}
+
 .playable-intro {
 	max-width: 860px;
 	margin: 18px 0 0;
@@ -348,51 +372,54 @@ body.is-embedded .shell {
 	line-height: 1.82;
 }
 
-.playable-gallery {
+.playable-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
 	margin-top: 25px;
-	padding: 10px;
-	border: 1px dashed rgb(255 255 255 / 25%);
-	border-radius: 18px;
-	background: rgb(9 25 39 / 14%);
 }
 
-.playable-empty {
+.playable-item {
+	overflow: hidden;
+	border: 1px solid rgb(255 255 255 / 14%);
+	border-radius: 16px;
+	background: rgb(9 25 39 / 22%);
+	box-shadow: 0 10px 24px rgb(7 19 30 / 15%);
+}
+
+.playable-item video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+	background: #080b10;
+}
+
+.playable-item-title {
 	display: flex;
 	align-items: center;
-	gap: 14px;
-	min-height: 112px;
-	padding: 20px 22px;
-	border-radius: 13px;
-	background: rgb(255 255 255 / 6%);
+	gap: 10px;
+	padding: 12px 14px;
 }
 
-.playable-empty-icon {
+.playable-item-title span {
 	display: grid;
-	width: 46px;
-	height: 46px;
-	flex: 0 0 46px;
+	width: 30px;
+	height: 30px;
+	flex: 0 0 30px;
 	place-items: center;
-	border-radius: 14px;
-	background: rgb(255 255 255 / 11%);
+	border-radius: 9px;
+	background: rgb(243 207 123 / 14%);
 	color: #f3cf7b;
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.04em;
 }
 
-.playable-empty-icon svg {
-	width: 26px;
-	height: 26px;
-}
-
-.playable-empty h3 {
+.playable-item-title h3 {
 	margin: 0;
-	font-size: 1.05rem;
-	font-weight: 750;
-}
-
-.playable-empty p {
-	margin: 4px 0 0;
-	color: rgb(255 255 255 / 62%);
-	font-size: 0.88rem;
-	line-height: 1.6;
+	font-size: 0.95rem;
+	font-weight: 720;
 }
 
 .page-footer {
@@ -482,13 +509,9 @@ body.is-embedded .shell {
 		gap: 11px;
 	}
 
-	.playable-gallery {
-		padding: 7px;
-	}
-
-	.playable-empty {
-		min-height: 100px;
-		padding: 17px 14px;
+	.playable-grid {
+		grid-template-columns: 1fr;
+		gap: 11px;
 	}
 }
 
