@@ -68,12 +68,11 @@
 	function renderWorks() {
 		if (rendered) return;
 
-		for (const [index, work] of works.entries()) {
-			const article = createElement("article", "work-card");
+		for (const work of works) {
+			const article = createElement("article", "work-card blog-card");
 			article.id = work.id;
 
 			const header = createElement("header", "work-header");
-			header.append(createElement("span", "work-index", String(index + 1).padStart(2, "0")));
 
 			const heading = createElement("div", "work-heading");
 			heading.append(createElement("h2", "", work.title));
