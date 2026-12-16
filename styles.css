@@ -254,42 +254,143 @@ body.is-embedded .shell {
 	background: #080b10;
 }
 
-.future-card {
+.playable-section {
+	margin-top: 22px;
+	padding: 30px;
+	border: 1px solid rgb(255 255 255 / 14%);
+	border-radius: 24px;
+	background:
+		radial-gradient(circle at 96% 4%, rgb(226 179 77 / 22%), transparent 18rem),
+		linear-gradient(145deg, #315f84 0%, #244a69 54%, #1d3b55 100%);
+	box-shadow: 0 18px 46px rgb(27 55 78 / 20%);
+	color: white;
+}
+
+.playable-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 18px;
+}
+
+.playable-section .eyebrow {
+	color: #f3cf7b;
+}
+
+.playable-head h2 {
+	margin: 7px 0 0;
+	font-size: clamp(1.45rem, 3.2vw, 2rem);
+	font-weight: 780;
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+}
+
+.playable-badge {
+	flex: 0 0 auto;
+	padding: 6px 11px;
+	border: 1px solid rgb(255 255 255 / 20%);
+	border-radius: 999px;
+	background: rgb(255 255 255 / 9%);
+	color: #f7e5b8;
+	font-size: 0.75rem;
+	font-weight: 700;
+}
+
+.playable-intro {
+	max-width: 860px;
+	margin: 18px 0 0;
+	color: rgb(255 255 255 / 90%);
+	font-size: 1rem;
+	line-height: 1.85;
+}
+
+.playable-highlights {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 23px;
+}
+
+.playable-highlights div {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 15px 16px;
+	border: 1px solid rgb(255 255 255 / 13%);
+	border-radius: 15px;
+	background: rgb(255 255 255 / 7%);
+}
+
+.playable-highlights strong {
+	color: #fff4d6;
+	font-size: 1.12rem;
+	font-weight: 780;
+	line-height: 1.35;
+}
+
+.playable-highlights span {
+	color: rgb(255 255 255 / 64%);
+	font-size: 0.77rem;
+	font-weight: 560;
+}
+
+.playable-copy {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 28px;
+	margin-top: 23px;
+}
+
+.playable-copy p {
+	margin: 0;
+	color: rgb(255 255 255 / 78%);
+	font-size: 0.91rem;
+	line-height: 1.82;
+}
+
+.playable-gallery {
+	margin-top: 25px;
+	padding: 10px;
+	border: 1px dashed rgb(255 255 255 / 25%);
+	border-radius: 18px;
+	background: rgb(9 25 39 / 14%);
+}
+
+.playable-empty {
 	display: flex;
 	align-items: center;
-	gap: 15px;
-	margin-top: 22px;
-	padding: 20px 24px;
-	border: 1px dashed rgb(47 95 134 / 25%);
-	border-radius: 20px;
-	background: rgb(255 255 255 / 52%);
+	gap: 14px;
+	min-height: 112px;
+	padding: 20px 22px;
+	border-radius: 13px;
+	background: rgb(255 255 255 / 6%);
 }
 
-.future-icon {
+.playable-empty-icon {
 	display: grid;
-	width: 48px;
-	height: 48px;
-	flex: 0 0 48px;
+	width: 46px;
+	height: 46px;
+	flex: 0 0 46px;
 	place-items: center;
-	border-radius: 15px;
-	background: rgb(47 95 134 / 10%);
-	color: var(--blue);
+	border-radius: 14px;
+	background: rgb(255 255 255 / 11%);
+	color: #f3cf7b;
 }
 
-.future-icon svg {
-	width: 27px;
-	height: 27px;
+.playable-empty-icon svg {
+	width: 26px;
+	height: 26px;
 }
 
-.future-card h2 {
+.playable-empty h3 {
 	margin: 0;
 	font-size: 1.05rem;
 	font-weight: 750;
 }
 
-.future-card p {
+.playable-empty p {
 	margin: 4px 0 0;
-	color: var(--muted);
+	color: rgb(255 255 255 / 62%);
 	font-size: 0.88rem;
 	line-height: 1.6;
 }
@@ -350,8 +451,44 @@ body.is-embedded .shell {
 		border-radius: 13px;
 	}
 
-	.future-card {
-		padding: 17px;
+	.playable-section {
+		padding: 22px 16px 18px;
+		border-radius: 20px;
+	}
+
+	.playable-head {
+		align-items: flex-start;
+	}
+
+	.playable-intro {
+		font-size: 0.92rem;
+		line-height: 1.78;
+	}
+
+	.playable-highlights {
+		grid-template-columns: 1fr;
+		gap: 8px;
+	}
+
+	.playable-highlights div {
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
+		padding: 11px 13px;
+	}
+
+	.playable-copy {
+		grid-template-columns: 1fr;
+		gap: 11px;
+	}
+
+	.playable-gallery {
+		padding: 7px;
+	}
+
+	.playable-empty {
+		min-height: 100px;
+		padding: 17px 14px;
 	}
 }
 
